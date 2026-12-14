@@ -1,0 +1,29 @@
+name: Retire superseded newspaper images
+on: workflow_dispatch
+permissions:
+  packages: write
+jobs:
+  retire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Retire initial image and architecture manifests
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          path='users/scott-the-programmer/packages/container/200yearsago.murray.kiwi%2Fnewspaper/versions'
+          gh api "$path" --jq '.[]|[.name,.id]|@tsv' > versions
+          while read -r digest; do
+            id=$(awk -v key="sha256:$digest" '$1==key{print $2}' versions)
+            if [[ "$id" =~ ^[0-9]+$ ]]; then
+              gh api -X DELETE "$path/$id"
+              echo "Retired $digest"
+            fi
+          done <<'DIGESTS'
+          4ad2cc54500df4287f3bf3c0111b5998889cc6b7cda88ca0ee64a7bb7e77874a
+          a03df96536edaa5762f06bfe07da41e664dddc6a88dd18669c5a5d24c4ad9278
+          84813216881e366c670f98df6c50806f0aa020f2a2e8f1528a774fbc92263437
+          ad852a8449f7e6fe873b38829d26d4e25c83d7ca4bea659131e948a79f35114f
+          99a3408ca3cc67c8af4543fd753faa727ccaf4e20f3e18ac8c96ed49e896e7f9
+          735217f53105309778d98ea127243dfa78747add93b32bfeff55e95e45f1fc60
+          b6ab600e5a534f91642474e3ba0b8fa8f125adebe9e6daa3b428b5d4cb60f6f2
+          DIGESTS
