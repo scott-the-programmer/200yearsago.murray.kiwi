@@ -1,0 +1,6 @@
+interface:
+  display_name: "200 Years Ago"
+  short_description: "Fetch and publish the next N newspaper editions"
+  default_prompt: "Use $200yearsago-fetch to prepare and publish the next 7 days."
+policy:
+  allow_implicit_invocation: false
