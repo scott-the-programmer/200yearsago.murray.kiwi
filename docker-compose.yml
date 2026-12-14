@@ -1,0 +1,18 @@
+services:
+  newspaper:
+    image: ghcr.io/scott-the-programmer/200yearsago.murray.kiwi/newspaper:latest
+    container_name: newspaper
+    restart: unless-stopped
+    volumes:
+      - ./data:/data:ro
+    ports:
+      - "127.0.0.1:8200:8200"
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+    networks:
+      - smkiwi
+
+networks:
+  smkiwi:
+    external: true
+    name: smkiwi_default

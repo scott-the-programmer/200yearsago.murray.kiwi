@@ -1,4 +1,9 @@
 *
+!Cargo.toml
+!Cargo.lock
 !public/
-!data/
-!server.py
+public/pkg/
+!paper/
+!server/
+!frontend/
+!indexer/Cargo.toml

@@ -12,3 +12,6 @@ readings/
 *.parquet
 *.sqlite*
 .env
+cache/
+*.tar.gz
+public/pkg/

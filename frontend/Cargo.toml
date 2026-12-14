@@ -1,0 +1,18 @@
+[package]
+name = "frontend"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+paper.workspace = true
+chrono.workspace = true
+serde_json.workspace = true
+maud = "0.27"
+wasm-bindgen = "=0.2.127"
+wasm-bindgen-futures = "0.4"
+gloo-net = { version = "0.6", default-features = false, features = ["http","json"] }
+gloo-timers = "0.3"
+web-sys = { version = "0.3", features = ["Window","Document","Element","Storage","HtmlDialogElement","HtmlElement","EventTarget","Event","NodeList","DomTokenList"] }
