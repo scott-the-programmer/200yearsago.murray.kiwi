@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read newspaper stories printed around the world exactly 200 years ago today. A fresh edition every midnight in New Zealand.">
+  <title>200 Years Ago — The Daily Edition</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="preload" href="fonts/unifrakturcook-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="paper.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></symbol>
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 21V4q0-1.5 1.5-1.5h11Q19 2.5 19 4v17l-7-4.5Z"/></symbol>
+    <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <div class="sheet">
+    <header>
+      <div class="mast">
+        <div class="mark globe"></div>
+        <div>
+          <h1>200 Years Ago</h1>
+          <p class="motto">The world’s newspapers, two centuries to the day</p>
+        </div>
+        <div class="mark quill"></div>
+      </div>
+      <nav aria-label="Edition">
+        <button id="about"><svg><use href="#book"/></svg>About<span> this paper</span></button>
+        <time id="date">Daily Edition</time>
+        <div>
+          <button id="saved"><svg><use href="#bookmark"/></svg>Saved<span id="count"></span></button>
+          <button id="printEdition" aria-label="Print edition"><svg><use href="#print"/></svg><span>Print</span></button>
+        </div>
+      </nav>
+    </header>
+    <main aria-live="polite">
+      <p class="message">Fetching today’s edition…</p>
+      <noscript>Enable JavaScript to read this edition.</noscript>
+    </main>
+    <footer>
+      <button id="sources">Sources &amp; editorial notes</button>
+      <span aria-hidden="true">❦</span>
+      <span>200yearsago.murray.kiwi</span>
+    </footer>
+  </div>
+  <dialog aria-labelledby="dialogTitle">
+    <form method="dialog"><button aria-label="Close" autofocus><svg><use href="#cross"/></svg></button></form>
+    <div id="content"></div>
+  </dialog>
+  <template id="notes">
+    <h2 id="dialogTitle">About this paper</h2>
+    <p>Every midnight in Auckland, a new edition gathers stories printed on that same calendar date two centuries earlier. Some days only a handful of papers survive in the collections we use.</p>
+    <p>We supply headlines and label edited extracts and translations. Automatic transcriptions can misread old type or combine neighbouring columns. Each story links to its source or library catalogue. The engravings are modern, AI-generated illustrations.</p>
+    <p>These newspapers reflect the prejudices of their time. Historical claims and advice may be inaccurate.</p>
+    <h3>Collections</h3>
+    <ul>
+      <li><a href="https://huggingface.co/datasets/dell-research-harvard/AmericanStories">American Stories</a> by Dell Research at Harvard, from the Library of Congress’s Chronicling America. Extracts adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+      <li><a href="https://huggingface.co/datasets/biglam/europeana_newspapers">Europeana Newspapers</a> via biglam and <a href="https://huggingface.co/datasets/PleIAs/Spanish-PD-Newspapers">Spanish Public Domain Newspapers</a> via PleIAs.</li>
+      <li><a href="https://www.newspapers.eggsa.org/index.php/cape-of-good-hope-government-gazette">Cape of Good Hope Government Gazette</a>, transcribed by Brenda Gassner and Richard Ball for eGGSA.</li>
+      <li><a href="https://data.gov.sg/datasets/d_0d77d715e4db728f806bd01f7ba0371a/view">Singapore Chronicle and Commercial Register</a>, National Library Board, Singapore, via data.gov.sg under the <a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence</a>.</li>
+      <li><a href="https://trove.nla.gov.au/newspaper/title/3">The Sydney Gazette</a>, National Library of Australia, Trove.</li>
+      <li><a href="https://archive.org/details/digitallibraryindia">Digital Library of India</a>, Bombay newspapers via the Internet Archive.</li>
+    </ul>
+    <p>Saved stories stay in this browser, including after the edition changes.</p>
+  </template>
+</body>
+</html>

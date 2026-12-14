@@ -1,0 +1,14 @@
+.work/
+__pycache__/
+.DS_Store
+.venv/
+*.tmp
+target/
+dist/
+data/
+readings/
+*.zip
+*.jsonl
+*.parquet
+*.sqlite*
+.env
