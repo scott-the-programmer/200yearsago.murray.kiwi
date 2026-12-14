@@ -14,7 +14,7 @@ RUN rustup target add wasm32-unknown-unknown && \
       file="wasm-bindgen-0.2.127-$(uname -m)-unknown-linux-musl.tar.gz"; \
       url="https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.127/$file"; \
       curl -fsSL --retry 3 "$url" -o "$file" && \
-      curl -fsSL --retry 3 "$url.sha256sum" -o "$file.sha256sum" && sha256sum -c "$file.sha256sum" && \
+      curl -fsSL --retry 3 "$url.sha256sum" -o "$file.sha256sum" && sed "s|gh-release/||" "$file.sha256sum" | sha256sum -c - && \
       tar -xzf "$file" --strip-components=1 -C /usr/local/bin --wildcards "*/wasm-bindgen";; \
     esac
 RUN cargo build --locked --release -p frontend --target wasm32-unknown-unknown && \
